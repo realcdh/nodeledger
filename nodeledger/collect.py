@@ -131,7 +131,8 @@ def walk_chunk(client, start, end, raw_dir, log=print):
     data_p = os.path.join(raw_dir, f"chunk_{tag}.jsonl.gz")
     st = {"start": start, "end": end, "cursor": make_cursor(end), "pages": 0, "jobs": 0, "done": False, "urls": []}
     if os.path.exists(state_p):
-        st = json.load(open(state_p))
+        with open(state_p) as f:
+            st = json.load(f)
         if st.get("done"):
             return st
     while True:
@@ -153,7 +154,8 @@ def walk_chunk(client, start, end, raw_dir, log=print):
         else:
             st["cursor"] = nxt
         st["totalJobs"] = d.get("totalJobs")
-        json.dump(st, open(state_p + ".tmp", "w"))
+        with open(state_p + ".tmp", "w") as f:
+            json.dump(st, f)
         os.replace(state_p + ".tmp", state_p)
         if st["done"]:
             log(f"chunk {tag} done: {st['pages']} pages, {st['jobs']} jobs")
@@ -167,7 +169,8 @@ def collect(raw_dir, end_ts, days, workers=4, deadline_s=None, log=print):
     t0 = time.time()
     markets = client.get("/markets")
     mp = os.path.join(raw_dir, time.strftime("markets_%Y%m%dT%H%M.json", time.gmtime()))
-    json.dump(markets, open(mp, "w"))
+    with open(mp, "w") as f:
+        json.dump(markets, f)
     chunks = chunk_bounds(end_ts, days)
     results = {}
 

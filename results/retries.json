@@ -1,0 +1,193 @@
+{
+ "definition": "previous = latest job of the same job type (project | image) with timeEnd <= this job's timeStart; same_node / other_node = where that previous job ran",
+ "all": {
+  "after_failure": {
+   "failed": 1310,
+   "n": 2278,
+   "rate": 0.5750658472344161
+  },
+  "after_failure_other_node": {
+   "failed": 714,
+   "n": 1477,
+   "rate": 0.4834123222748815
+  },
+  "after_failure_same_node": {
+   "failed": 596,
+   "n": 801,
+   "rate": 0.7440699126092385
+  },
+  "after_success": {
+   "failed": 1235,
+   "n": 62619,
+   "rate": 0.01972244845813571
+  },
+  "after_success_other_node": {
+   "failed": 1144,
+   "n": 60466,
+   "rate": 0.01891972348096451
+  },
+  "after_success_same_node": {
+   "failed": 91,
+   "n": 2153,
+   "rate": 0.04226660473757548
+  },
+  "no_previous": {
+   "failed": 70,
+   "n": 487,
+   "rate": 0.1437371663244353
+  },
+  "ratio_after_failure_vs_after_success": 29.157933836414497
+ },
+ "fah": {
+  "after_failure": {
+   "failed": 2,
+   "n": 122,
+   "rate": 0.01639344262295082
+  },
+  "after_failure_other_node": {
+   "failed": 2,
+   "n": 120,
+   "rate": 0.016666666666666666
+  },
+  "after_failure_same_node": {
+   "failed": 0,
+   "n": 2,
+   "rate": 0.0
+  },
+  "after_success": {
+   "failed": 746,
+   "n": 55280,
+   "rate": 0.01349493487698987
+  },
+  "after_success_other_node": {
+   "failed": 745,
+   "n": 55135,
+   "rate": 0.013512288020313776
+  },
+  "after_success_same_node": {
+   "failed": 1,
+   "n": 145,
+   "rate": 0.006896551724137931
+  },
+  "no_previous": {
+   "failed": 1,
+   "n": 29,
+   "rate": 0.034482758620689655
+  },
+  "ratio_after_failure_vs_after_success": 1.2147848635344791
+ },
+ "non_fah": {
+  "after_failure": {
+   "failed": 1308,
+   "n": 2156,
+   "rate": 0.6066790352504638
+  },
+  "after_failure_other_node": {
+   "failed": 712,
+   "n": 1357,
+   "rate": 0.524686809137804
+  },
+  "after_failure_same_node": {
+   "failed": 596,
+   "n": 799,
+   "rate": 0.7459324155193993
+  },
+  "after_success": {
+   "failed": 489,
+   "n": 7339,
+   "rate": 0.06663033110778036
+  },
+  "after_success_other_node": {
+   "failed": 399,
+   "n": 5331,
+   "rate": 0.07484524479459764
+  },
+  "after_success_same_node": {
+   "failed": 90,
+   "n": 2008,
+   "rate": 0.044820717131474105
+  },
+  "no_previous": {
+   "failed": 69,
+   "n": 458,
+   "rate": 0.15065502183406113
+  },
+  "ratio_after_failure_vs_after_success": 9.105148138452257
+ },
+ "non_fah_visible": {
+  "after_failure": {
+   "failed": 124,
+   "n": 296,
+   "rate": 0.4189189189189189
+  },
+  "after_failure_other_node": {
+   "failed": 67,
+   "n": 199,
+   "rate": 0.33668341708542715
+  },
+  "after_failure_same_node": {
+   "failed": 57,
+   "n": 97,
+   "rate": 0.5876288659793815
+  },
+  "after_success": {
+   "failed": 107,
+   "n": 3172,
+   "rate": 0.03373266078184111
+  },
+  "after_success_other_node": {
+   "failed": 59,
+   "n": 2174,
+   "rate": 0.027138914443422264
+  },
+  "after_success_same_node": {
+   "failed": 48,
+   "n": 998,
+   "rate": 0.04809619238476954
+  },
+  "no_previous": {
+   "failed": 35,
+   "n": 210,
+   "rate": 0.16666666666666666
+  },
+  "ratio_after_failure_vs_after_success": 12.418792624400101
+ },
+ "non_fah_private": {
+  "after_failure": {
+   "failed": 1184,
+   "n": 1860,
+   "rate": 0.6365591397849463
+  },
+  "after_failure_other_node": {
+   "failed": 645,
+   "n": 1158,
+   "rate": 0.5569948186528497
+  },
+  "after_failure_same_node": {
+   "failed": 539,
+   "n": 702,
+   "rate": 0.7678062678062678
+  },
+  "after_success": {
+   "failed": 382,
+   "n": 4167,
+   "rate": 0.09167266618670507
+  },
+  "after_success_other_node": {
+   "failed": 340,
+   "n": 3157,
+   "rate": 0.10769718086791258
+  },
+  "after_success_same_node": {
+   "failed": 42,
+   "n": 1010,
+   "rate": 0.041584158415841586
+  },
+  "no_previous": {
+   "failed": 34,
+   "n": 248,
+   "rate": 0.13709677419354838
+  },
+  "ratio_after_failure_vs_after_success": 6.9438270562405
+ }
+}

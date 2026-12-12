@@ -13,7 +13,7 @@ sys.path.insert(0, HERE)
 import numpy as np  # noqa: E402
 
 import synth  # noqa: E402
-from nodeledger import attribution, backtest, collect, db, fah, quote, report, stats  # noqa: E402
+from nodeledger import attribution, backtest, collect, db, fah, quote, report, retries, stats  # noqa: E402
 from nodeledger.score import Ledger  # noqa: E402
 
 
@@ -50,7 +50,8 @@ class TestDb(unittest.TestCase):
                 img = "lscr.io/linuxserver/foldingathome:8.4.9" if i % 2 else "docker.io/x/app:1"
                 j = collect.slim_job(synth.raw_job(i, 1_700_000_000 + i, f"N{i % 3}", "MktA", "failed" if i % 5 == 0 else "success", image=img))
                 f.write(json.dumps(j) + "\n")
-        json.dump(list(synth.MARKETS.values()), open(os.path.join(d, "markets_x.json"), "w"))
+        with open(os.path.join(d, "markets_x.json"), "w") as f:
+            json.dump(list(synth.MARKETS.values()), f)
 
     def test_build_load_and_never_shrink(self):
         with tempfile.TemporaryDirectory() as root:
@@ -68,7 +69,9 @@ class TestDb(unittest.TestCase):
             self._raw(d, 5)
             with self.assertRaises(SystemExit):
                 db.build(d, p)
-            self.assertEqual(sqlite3.connect(p).execute("select count(*) from jobs").fetchone()[0], 20)
+            con = sqlite3.connect(p)
+            self.assertEqual(con.execute("select count(*) from jobs").fetchone()[0], 20)
+            con.close()
 
 
 class TestStats(unittest.TestCase):
@@ -164,12 +167,53 @@ class TestQuote(unittest.TestCase):
         self.assertGreaterEqual(e["cost_mid"], e["cost_lower"])
         self.assertEqual(e["cost_lower"], q["listed_usd_per_hour"])
         self.assertEqual({a["node"] for a in q["avoid_hosts"]}, {"NodeBad1", "NodeBad2"})
-        self.assertLess(q["estimate_without_avoided_nodes"]["failure_rate"], e["failure_rate"])
+        self.assertLess(q["failure_rate_without_avoided_nodes"]["rate"], e["failure_rate"])
+        c = q["estimate_correlated"]
+        self.assertAlmostEqual(c["expected_attempts"], 1 + c["p_first"] / (1 - c["q_after_failure"]))
+        self.assertIn("--api", q["pinning"]["commands"][0])
+        self.assertEqual(quote._short("3TaekmnEmjvLCjyHdsKXaR6yaKK4nkC23xp72BRDeoU6"), "3Taekm…eoU6")
+        self.assertIn("NodeBad1", quote.render(q, short=True))
         self.assertTrue(all("--host" in c for c in q["pinning"]["commands"]))
         self.assertIn("market", quote.render(q))
         few = quote.quote(jobs, synth.MARKETS, "mkt-a", min_jobs=10**6)
         self.assertIsNone(few["estimate"])
         self.assertIn("error", quote.quote(jobs, synth.MARKETS, "nope"))
+
+
+class TestRetries(unittest.TestCase):
+    def test_conditional_rates(self):
+        # job type W fails in a run of 3 then recovers; previous = latest job that ENDED before this one started
+        js = []
+        for i, y in enumerate([0, 1, 1, 1, 0, 0]):
+            js.append({"id": i, "ts": 1000 * i, "te": 1000 * i + 500, "node": "A" if i % 2 else "B", "y": y,
+                       "workload": "W", "fah": 0, "private": 0})
+        r = retries.conditional_rates(js)
+        self.assertEqual(r["no_previous"]["n"], 1)
+        self.assertEqual((r["after_failure"]["failed"], r["after_failure"]["n"]), (2, 3))
+        self.assertEqual((r["after_success"]["failed"], r["after_success"]["n"]), (1, 2))
+        self.assertEqual(r["after_failure_other_node"]["n"], 3)
+
+    def test_overlapping_jobs_are_not_previous(self):
+        js = [{"id": 0, "ts": 0, "te": 100, "node": "A", "y": 1, "workload": "W"},
+              {"id": 1, "ts": 50, "te": 200, "node": "B", "y": 0, "workload": "W"}]
+        self.assertEqual(retries.conditional_rates(js)["no_previous"]["n"], 2)
+
+
+class TestSensitivity(unittest.TestCase):
+    def test_day_permutation_and_avoid_bootstrap(self):
+        jobs = synth.ledger(n=4000)
+        p = attribution.permutation_test(jobs, reps=99, by_day=True)
+        self.assertEqual(p["by"], "job type x market x UTC day")
+        self.assertLess(p["p_value"], 0.05)
+        t0, t1 = jobs[0]["ts"], jobs[-1]["ts"] + 1
+        rows = backtest.predict(jobs, t0, t1, first_day=10, step_days=5)
+        self.assertIn("node_prev_online", rows[0])
+        b = backtest.avoid_bootstrap(rows, reps=200)
+        self.assertGreater(b["rate_diff_ci95"][0], 0)
+        s = backtest.last_window_sensitivity(rows, 1.0, 5)
+        self.assertLess(s["cut_all"]["n"], s["full_all"]["n"])
+        c = attribution.concentration(jobs)["significant_nodes"]
+        self.assertLessEqual(c["count_bonferroni"], c["count"])
 
 
 class TestFah(unittest.TestCase):
@@ -190,9 +234,10 @@ class TestReport(unittest.TestCase):
         t0, t1 = jobs[0]["ts"], jobs[-1]["ts"] + 1
         bt, _ = backtest.run(jobs, t0, t1, first_day=10, step_days=5, reps=50)
         with tempfile.TemporaryDirectory() as d:
-            json.dump(bt, open(os.path.join(d, "backtest.json"), "w"))
-            json.dump({"all": {"n": 1, "failed": 1, "concentration": attribution.concentration(jobs)}},
-                      open(os.path.join(d, "attribution.json"), "w"))
+            with open(os.path.join(d, "backtest.json"), "w") as f:
+                json.dump(bt, f)
+            with open(os.path.join(d, "attribution.json"), "w") as f:
+                json.dump({"all": {"n": 1, "failed": 1, "concentration": attribution.concentration(jobs)}}, f)
             out = os.path.join(d, "docs", "index.html")
             report.render(d, out)
             with open(out) as fh:

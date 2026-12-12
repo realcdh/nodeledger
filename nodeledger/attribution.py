@@ -2,8 +2,9 @@
 
 1. Cross-validated logistic regressions on one-hot market / workload / node (held-out pseudo-R2).
 2. Mixed logistic (variational Bayes, statsmodels): latent-scale variance of node, workload and market effects.
-3. Permutation test inside job-type strata (workload x market) that ran on >= 2 nodes:
-   are failures spread over nodes more unevenly than chance?
+3. Permutation test inside job-type strata (workload x market, and workload x market x UTC day) that ran
+   on >= 2 nodes: are failures spread over nodes more unevenly than chance? The day version keeps a job
+   type that was broken for a few days from making whichever nodes ran it then look bad.
 4. Concentration of excess failures (observed minus job-type expected) over nodes.
 """
 import math
@@ -80,10 +81,14 @@ def mixed_logit(jobs, seed=5):
             "node_share_of_grouped_variance": var["node"] / sum(var.values()) if sum(var.values()) else None}
 
 
-def _strata(jobs, min_nodes=2):
+def _key(j, by_day=False):
+    return (j["workload"], j["market"], j["ts"] // 86400) if by_day else (j["workload"], j["market"])
+
+
+def _strata(jobs, min_nodes=2, by_day=False):
     by = defaultdict(list)
     for j in jobs:
-        by[(j["workload"], j["market"])].append(j)
+        by[_key(j, by_day)].append(j)
     keep = {}
     for k, js in by.items():
         if len({j["node"] for j in js}) >= min_nodes and 0 < sum(j["y"] for j in js) < len(js):
@@ -91,8 +96,8 @@ def _strata(jobs, min_nodes=2):
     return keep
 
 
-def permutation_test(jobs, reps=999, seed=13, min_nodes=2):
-    strata = _strata(jobs, min_nodes)
+def permutation_test(jobs, reps=999, seed=13, min_nodes=2, by_day=False):
+    strata = _strata(jobs, min_nodes, by_day)
     rows = [(si, j["node"], j["y"]) for si, js in enumerate(strata.values()) for j in js]
     if not rows:
         return {"strata": 0}
@@ -121,7 +126,8 @@ def permutation_test(jobs, reps=999, seed=13, min_nodes=2):
         v = stat(yy)
         null.append(v)
         ge += v >= obs
-    return {"strata": len(strata), "jobs": int(len(y)), "failed": int(y.sum()), "nodes": int(len(set(ncode.tolist()))),
+    return {"strata": len(strata), "by": "job type x market x UTC day" if by_day else "job type x market",
+            "jobs": int(len(y)), "failed": int(y.sum()), "nodes": int(len(set(ncode.tolist()))),
             "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
             "observed": obs, "null_mean": float(np.mean(null)), "null_p95": float(np.percentile(null, 95)),
             "reps": reps, "p_value": (ge + 1) / (reps + 1)}
@@ -142,7 +148,10 @@ def concentration(jobs, min_nodes=2, top=(1, 5, 10, 20)):
     nodes = sorted(F, key=lambda n: -(F[n] - E[n]))
     excess = [max(0.0, F[n] - E[n]) for n in nodes]
     tot_excess = sum(excess)
-    sig = [n for n in nodes if N[n] >= 20 and F[n] >= 3 and poisson_sf(int(F[n]), E[n]) < 0.01]
+    pval = {n: poisson_sf(int(F[n]), E[n]) for n in nodes}
+    sig = [n for n in nodes if N[n] >= 20 and F[n] >= 3 and pval[n] < 0.01]
+    bonf = 0.01 / len(nodes) if nodes else 0
+    sig_bonf = [n for n in sig if pval[n] < bonf]
     by_fail = sorted(F.values(), reverse=True)
     lorenz = []
     cum = 0.0
@@ -156,22 +165,62 @@ def concentration(jobs, min_nodes=2, top=(1, 5, 10, 20)):
             "significant_nodes": {"rule": "jobs >= 20, failed >= 3, one-sided Poisson P(F >= f | E) < 0.01",
                                    "count": len(sig), "jobs": int(sum(N[n] for n in sig)),
                                    "failed": int(sum(F[n] for n in sig)),
-                                   "expected": float(sum(E[n] for n in sig))},
+                                   "expected": float(sum(E[n] for n in sig)),
+                                   "bonferroni_alpha": bonf, "count_bonferroni": len(sig_bonf),
+                                   "nodes": [{"node": n, "jobs": N[n], "failed": int(F[n]), "expected": E[n], "p": pval[n],
+                                              "survives_bonferroni": n in sig_bonf} for n in sig]},
             "lorenz_failures": lorenz}
+
+
+STRATA = {"all": lambda j: True, "fah": lambda j: j["fah"] == 1, "non_fah": lambda j: j["fah"] == 0,
+          "non_fah_visible": lambda j: j["fah"] == 0 and j["private"] == 0,
+          "non_fah_private": lambda j: j["fah"] == 0 and j["private"] == 1}
+
+
+def _shares(ml):
+    return ml.get("latent_variance_share") if isinstance(ml, dict) else None
 
 
 def run(jobs, reps=999):
     out = {}
-    for name, pick in (("all", lambda j: True), ("fah", lambda j: j["fah"] == 1), ("non_fah", lambda j: j["fah"] == 0)):
+    for name, pick in STRATA.items():
         sub = [j for j in jobs if pick(j)]
         block = {"n": len(sub), "failed": int(sum(j["y"] for j in sub))}
         if block["failed"] >= 10:
             block["cv_logistic"] = cv_decomposition(sub)
             try:
                 block["mixed_logit"] = mixed_logit(sub)
+                if block["mixed_logit"]["levels"]["workload"] < 5:
+                    block["mixed_logit"]["note"] = (f"only {block['mixed_logit']['levels']['workload']} job-type levels; "
+                                                    "the job-type variance is not identifiable here, compare node vs residual only")
             except Exception as e:  # report, do not hide
                 block["mixed_logit"] = {"error": repr(e)[:300]}
             block["permutation"] = permutation_test(sub, reps=reps)
+            block["permutation_by_day"] = permutation_test(sub, reps=reps, by_day=True)
             block["concentration"] = concentration(sub)
+            if name in ("fah", "non_fah", "non_fah_visible"):
+                fails = defaultdict(lambda: [0, 0])
+                for j in sub:
+                    fails[j["node"]][0] += j["y"]
+                    fails[j["node"]][1] += 1
+                sig = block["concentration"]["significant_nodes"]["nodes"]
+                # drop the significant node with the largest excess (failed - expected); else the one with most failures
+                top = max(sig, key=lambda e: e["failed"] - e["expected"])["node"] if sig else max(fails, key=lambda n: fails[n][0])
+                rest = [j for j in sub if j["node"] != top]
+                loo = {"rule": "drop the node with the largest excess failures (failed - expected) among this stratum's significant nodes", "dropped_node": top, "dropped_jobs": fails[top][1], "dropped_failed": fails[top][0],
+                       "n": len(rest), "failed": int(sum(j["y"] for j in rest)),
+                       "permutation": permutation_test(rest, reps=reps),
+                       "permutation_by_day": permutation_test(rest, reps=reps, by_day=True)}
+                try:
+                    ml = mixed_logit(rest)
+                    loo["mixed_logit"] = {"levels": ml["levels"], "sd_logit": ml["sd_logit"],
+                                          "latent_variance_share": ml["latent_variance_share"]}
+                except Exception as e:
+                    loo["mixed_logit"] = {"error": repr(e)[:300]}
+                block["without_top_failure_node"] = loo
         out[name] = block
+    a = {e["node"] for e in out.get("all", {}).get("concentration", {}).get("significant_nodes", {}).get("nodes", [])}
+    f = {e["node"] for e in out.get("fah", {}).get("concentration", {}).get("significant_nodes", {}).get("nodes", [])}
+    out["significant_set_overlap"] = {"all": len(a), "fah": len(f), "both": len(a & f),
+                                      "only_all": sorted(a - f), "only_fah": sorted(f - a)}
     return out

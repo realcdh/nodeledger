@@ -38,7 +38,8 @@ def cmd_collect(a):
     end = calendar.timegm(time.strptime(a.end, "%Y-%m-%dT%H:%M")) if a.end else int(time.time()) // 3600 * 3600
     s = collect(RAW, end, a.days, workers=a.workers, deadline_s=a.deadline,
                 log=lambda m: print(time.strftime("%H:%M:%S"), m, flush=True))
-    json.dump(s, open(os.path.join(RAW, "collect_run.json"), "w"), indent=1)
+    with open(os.path.join(RAW, "collect_run.json"), "w") as f:
+        json.dump(s, f, indent=1)
     print(json.dumps({k: v for k, v in s.items() if k != "chunks"}))
 
 
@@ -51,7 +52,10 @@ def cmd_build(a):
 def window(jobs):
     """Contiguous collected window from the chunk state files (fully walked chunks only)."""
     import glob
-    st = [json.load(open(p)) for p in glob.glob(os.path.join(glob.escape(RAW), "chunk_*.state.json"))]
+    st = []
+    for p in glob.glob(os.path.join(glob.escape(RAW), "chunk_*.state.json")):
+        with open(p) as f:
+            st.append(json.load(f))
     done = sorted((s["start"], s["end"]) for s in st if s.get("done"))
     if not done:
         return min(j["ts"] for j in jobs), max(j["ts"] for j in jobs), st
@@ -92,6 +96,10 @@ def summary(all_rows, jobs, markets, t0, t1, st):
         "non_fah_jobs": int(sum(1 - j["fah"] for j in jobs)),
         "non_fah_failed": int(sum(j["y"] for j in jobs if not j["fah"])),
         "private_definition_jobs": int(sum(j["private"] for j in jobs)),
+        "non_fah_private_jobs": int(sum(1 for j in jobs if not j["fah"] and j["private"])),
+        "non_fah_private_failed": int(sum(j["y"] for j in jobs if not j["fah"] and j["private"])),
+        "non_fah_visible_jobs": int(sum(1 for j in jobs if not j["fah"] and not j["private"])),
+        "non_fah_visible_failed": int(sum(j["y"] for j in jobs if not j["fah"] and not j["private"])),
         "markets_in_api": len(markets), "markets_seen": len(cnt("market")), "nodes": len(cnt("node")),
         "projects": len(cnt("project")), "payers": len(cnt("payer")), "workloads": len(cnt("workload")),
         "images": len(cnt("image")),
@@ -106,7 +114,7 @@ def summary(all_rows, jobs, markets, t0, t1, st):
 
 def cmd_analyze(a):
     from .db import load
-    from . import backtest, attribution, quote
+    from . import backtest, attribution, quote, retries
     all_rows, markets = load(DB, statuses=("success", "failed"))
     t0, t1, st = window(all_rows)
     jobs = [j for j in all_rows if t0 <= j["ts"] < t1]
@@ -114,7 +122,17 @@ def cmd_analyze(a):
     s = summary(all_rows, jobs, markets, t0, t1, st)
     _write("collect_summary.json", s)
     print(f"summary: {s['jobs_decided']} decided jobs, {s['failed']} failed, window {s['window_utc']}", flush=True)
+    _write("retries.json", retries.run(jobs))
     bt, rows = backtest.run(jobs, t0, t1, first_day=a.first_day, step_days=a.step_days, reps=a.reps)
+    # sensitivity: Folding@home without its single most-failing node
+    fah = [j for j in jobs if j["fah"] == 1]
+    fails = collections.Counter(j["node"] for j in fah if j["y"])
+    if fails:
+        top, nf = fails.most_common(1)[0]
+        rows2 = backtest.predict([j for j in jobs if j["node"] != top], t0, t1, first_day=a.first_day, step_days=a.step_days)
+        ev = backtest.evaluate([r for r in rows2 if r["fah"] == 1], reps=a.reps)["all"]
+        bt["fah_without_top_failure_node"] = {"dropped_node": top, "dropped_fah_jobs": sum(1 for j in fah if j["node"] == top),
+                                              "dropped_fah_failed": nf, **ev}
     _write("backtest.json", bt)
     print(f"backtest done ({time.time() - t:.0f}s)", flush=True)
     at = attribution.run(jobs, reps=min(999, a.reps))
@@ -124,11 +142,12 @@ def cmd_analyze(a):
           "budget_source": "https://decentralizeai.tech/claim/nosana ('$70 worth of compute credits')",
           "markets": quote.all_markets(jobs, markets, 1.0, 70.0, "non_fah", 30),
           "markets_fah": quote.all_markets(jobs, markets, 1.0, 70.0, "fah", 30)}
-    ex = [r for r in qs["markets"] if r["cost_mid"] is not None]
+    ex = [r for r in qs["markets"]["rows"] if r["cost_mid"] is not None]
     if ex:
         # the organizer's credit page uses an NVIDIA 5090 as its example; fall back to the best-evidenced market
         pick = next((r for r in ex if r["slug"] == "nvidia-5090"), None) or max(ex, key=lambda r: r["evidence_jobs"])
         qs["example"] = quote.quote(jobs, markets, pick["slug"], 1.0, 70.0, "non_fah", 30)
+        qs["example_fah"] = quote.quote(jobs, markets, pick["slug"], 1.0, 70.0, "fah", 30)
     _write("quotes.json", qs)
     print(f"quotes done ({time.time() - t:.0f}s)")
 
@@ -140,7 +159,7 @@ def cmd_quote(a):
     t0, t1, _ = window(rows)
     jobs = [j for j in rows if t0 <= j["ts"] < t1]
     q = quote.quote(jobs, markets, a.market, a.hours, a.budget, a.job_class, a.min_jobs)
-    print(json.dumps(q, indent=1) if a.json else quote.render(q))
+    print(json.dumps(q, indent=1) if a.json else quote.render(q, short=a.short))
 
 
 def cmd_fah(a):
@@ -153,7 +172,8 @@ def cmd_fah(a):
     pick = fah.sample(jobs, per_node=a.per_node, limit=a.limit)
     t = time.time()
     res = fah.fetch(pick, workers=8)
-    json.dump(res, open(os.path.join(ROOT, "data", "fah_parsed.json"), "w"))
+    with open(os.path.join(ROOT, "data", "fah_parsed.json"), "w") as f:
+        json.dump(res, f)
     out = fah.table(res, markets, listed_price)
     out["window_utc"] = [_iso(t0), _iso(t1)]
     out["gateway"] = fah.GATEWAY + "<ipfsResult>"
@@ -193,6 +213,7 @@ def main(argv=None):
     q.add_argument("--class", dest="job_class", default="non_fah", choices=["non_fah", "fah", "all"])
     q.add_argument("--min-jobs", type=int, default=30)
     q.add_argument("--json", action="store_true")
+    q.add_argument("--short", action="store_true", help="shorten node addresses in the text output")
     q.set_defaults(f=cmd_quote)
     h = sp.add_parser("fah", help="optional Folding@home throughput-per-dollar table")
     h.add_argument("--per-node", type=int, default=3)

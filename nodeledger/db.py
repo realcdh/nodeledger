@@ -83,9 +83,16 @@ def build(raw_dir, db_path, markets=None, force=False):
         rows[r["id"]] = r
     if markets is None:
         mfiles = sorted(glob.glob(os.path.join(glob.escape(raw_dir), "markets_*.json")))
-        markets = json.load(open(mfiles[-1])) if mfiles else []
+        markets = []
+        if mfiles:
+            with open(mfiles[-1]) as f:
+                markets = json.load(f)
     if os.path.exists(db_path) and not force:
-        old = sqlite3.connect(db_path).execute("SELECT COUNT(*) FROM jobs").fetchone()[0]
+        con0 = sqlite3.connect(db_path)
+        try:
+            old = con0.execute("SELECT COUNT(*) FROM jobs").fetchone()[0]
+        finally:
+            con0.close()
         if old > len(rows):
             raise SystemExit(f"refusing to shrink ledger: existing {old} rows > new {len(rows)} (use --force)")
     tmp = db_path + ".tmp"

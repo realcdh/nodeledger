@@ -34,20 +34,21 @@
     "market": 33
    },
    "sd_logit": {
-    "node": 1.3281793813793437,
-    "workload": 2.5924888262988826,
-    "market": 0.42382610235314566
+    "node": 1.328179362242985,
+    "workload": 2.5924888705928,
+    "market": 0.42382611544515336
    },
    "latent_variance_share": {
-    "node": 0.14756386983417966,
-    "workload": 0.562212315164232,
-    "market": 0.015025951010997119,
-    "residual(pi^2/3)": 0.2751978639905912
+    "node": 0.1475638632375767,
+    "workload": 0.5622123254434468,
+    "market": 0.015025951700577696,
+    "residual(pi^2/3)": 0.27519785961839877
    },
-   "node_share_of_grouped_variance": 0.20359193565106176
+   "node_share_of_grouped_variance": 0.20359192532169645
   },
   "permutation": {
    "strata": 146,
+   "by": "job type x market",
    "jobs": 59874,
    "failed": 2360,
    "nodes": 409,
@@ -55,6 +56,19 @@
    "observed": 11397.01762348744,
    "null_mean": 1303.4379628987836,
    "null_p95": 1514.302924161382,
+   "reps": 999,
+   "p_value": 0.001
+  },
+  "permutation_by_day": {
+   "strata": 339,
+   "by": "job type x market x UTC day",
+   "jobs": 28806,
+   "failed": 2261,
+   "nodes": 391,
+   "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+   "observed": 13014.992625269266,
+   "null_mean": 3904.955720297837,
+   "null_p95": 4122.574456711904,
    "reps": 999,
    "p_value": 0.001
   },
@@ -76,7 +90,75 @@
     "count": 8,
     "jobs": 1692,
     "failed": 628,
-    "expected": 53.816318314233904
+    "expected": 53.816318314233904,
+    "bonferroni_alpha": 2.4449877750611248e-05,
+    "count_bonferroni": 7,
+    "nodes": [
+     {
+      "node": "ChipN63q3baupE7hGQgUzrHQP3YvHEf4YEw2KkPbPZNt",
+      "jobs": 418,
+      "failed": 406,
+      "expected": 28.875436638592078,
+      "p": 0.0,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "5JvoVzAR9CKfM2EQf1JB7dEfBduz2mE8jp5TaB32Uu5L",
+      "jobs": 291,
+      "failed": 103,
+      "expected": 8.911067645136548,
+      "p": 0.0,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "3TaekmnEmjvLCjyHdsKXaR6yaKK4nkC23xp72BRDeoU6",
+      "jobs": 129,
+      "failed": 32,
+      "expected": 2.5591928738135996,
+      "p": 0.0,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "7Qm8JnTZRs7MbE1hXX3jAEvKfBwv421mRkszBsbfhihH",
+      "jobs": 278,
+      "failed": 31,
+      "expected": 2.9543965644925274,
+      "p": 0.0,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "Es4ycKGW692Vxan8CT7NpoAXtWT176rqL9CsszR9Mbjo",
+      "jobs": 117,
+      "failed": 18,
+      "expected": 2.9657683719733186,
+      "p": 2.9998683537257875e-09,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "67qvHLKGmM62RLevcGRde1aWhEPU3njDiemvX6RZEX6i",
+      "jobs": 171,
+      "failed": 20,
+      "expected": 5.807524859647415,
+      "p": 3.2317428813044558e-06,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "DqY4tVVpM7GtFihR1rNize344L1yV5vePSGUu2n3RU6m",
+      "jobs": 223,
+      "failed": 14,
+      "expected": 1.2916600828365512,
+      "p": 1.2404421934064658e-10,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "6sBVtmqiX7fr34SXWN21iDfDpMCbNXMbo3ZJ7q4Ae22U",
+      "jobs": 65,
+      "failed": 4,
+      "expected": 0.4512712777418656,
+      "p": 0.0012077076701766387,
+      "survives_bonferroni": false
+     }
+    ]
    },
    "lorenz_failures": [
     {
@@ -157,20 +239,22 @@
     "market": 22
    },
    "sd_logit": {
-    "node": 2.1317691313325486,
-    "workload": 0.3756929899136534,
-    "market": 0.18035041567604188
+    "node": 2.131769208714908,
+    "workload": 0.37569323986271036,
+    "market": 0.18035039943488265
    },
    "latent_variance_share": {
-    "node": 0.5674889360763073,
-    "workload": 0.01762557295929938,
-    "market": 0.00406173285246794,
-    "residual(pi^2/3)": 0.4108237581119252
+    "node": 0.5674889410014624,
+    "workload": 0.01762559528530849,
+    "market": 0.004061731861295397,
+    "residual(pi^2/3)": 0.4108237318519337
    },
-   "node_share_of_grouped_variance": 0.9631904610710911
+   "node_share_of_grouped_variance": 0.9631904265004211,
+   "note": "only 2 job-type levels; the job-type variance is not identifiable here, compare node vs residual only"
   },
   "permutation": {
    "strata": 16,
+   "by": "job type x market",
    "jobs": 53703,
    "failed": 689,
    "nodes": 330,
@@ -178,6 +262,19 @@
    "observed": 9785.702920780644,
    "null_mean": 320.7771685111339,
    "null_p95": 422.63747500468975,
+   "reps": 999,
+   "p_value": 0.001
+  },
+  "permutation_by_day": {
+   "strata": 108,
+   "by": "job type x market x UTC day",
+   "jobs": 24964,
+   "failed": 688,
+   "nodes": 316,
+   "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+   "observed": 11673.007645175225,
+   "null_mean": 2632.9361993011307,
+   "null_p95": 2869.205708317461,
    "reps": 999,
    "p_value": 0.001
   },
@@ -199,7 +296,75 @@
     "count": 8,
     "jobs": 1577,
     "failed": 542,
-    "expected": 31.439373458032268
+    "expected": 31.439373458032268,
+    "bonferroni_alpha": 3.0303030303030302e-05,
+    "count_bonferroni": 5,
+    "nodes": [
+     {
+      "node": "ChipN63q3baupE7hGQgUzrHQP3YvHEf4YEw2KkPbPZNt",
+      "jobs": 375,
+      "failed": 364,
+      "expected": 21.1231235367029,
+      "p": 4.6629367034256575e-15,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "5JvoVzAR9CKfM2EQf1JB7dEfBduz2mE8jp5TaB32Uu5L",
+      "jobs": 245,
+      "failed": 101,
+      "expected": 6.855429713524337,
+      "p": 0.0,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "3TaekmnEmjvLCjyHdsKXaR6yaKK4nkC23xp72BRDeoU6",
+      "jobs": 124,
+      "failed": 31,
+      "expected": 0.9864757358790804,
+      "p": 0.0,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "7Qm8JnTZRs7MbE1hXX3jAEvKfBwv421mRkszBsbfhihH",
+      "jobs": 263,
+      "failed": 21,
+      "expected": 0.7104829676484192,
+      "p": 0.0,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "DqY4tVVpM7GtFihR1rNize344L1yV5vePSGUu2n3RU6m",
+      "jobs": 217,
+      "failed": 14,
+      "expected": 0.8509803921568602,
+      "p": 5.421219029244639e-13,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "6sBVtmqiX7fr34SXWN21iDfDpMCbNXMbo3ZJ7q4Ae22U",
+      "jobs": 63,
+      "failed": 4,
+      "expected": 0.24705882352941133,
+      "p": 0.00012750043793985366,
+      "survives_bonferroni": false
+     },
+     {
+      "node": "7xKkmkMEbuzvy7WLfxvFHHE1mvNZp97hpt3h1HizhZMR",
+      "jobs": 149,
+      "failed": 4,
+      "expected": 0.40251696646241136,
+      "p": 0.0007943955495900434,
+      "survives_bonferroni": false
+     },
+     {
+      "node": "67qvHLKGmM62RLevcGRde1aWhEPU3njDiemvX6RZEX6i",
+      "jobs": 141,
+      "failed": 3,
+      "expected": 0.2633053221288508,
+      "p": 0.0025005551981219787,
+      "survives_bonferroni": false
+     }
+    ]
    },
    "lorenz_failures": [
     {
@@ -243,6 +408,58 @@
      "failure_share": 1.0
     }
    ]
+  },
+  "without_top_failure_node": {
+   "rule": "drop the node with the largest excess failures (failed - expected) among this stratum's significant nodes",
+   "dropped_node": "ChipN63q3baupE7hGQgUzrHQP3YvHEf4YEw2KkPbPZNt",
+   "dropped_jobs": 375,
+   "dropped_failed": 364,
+   "n": 55056,
+   "failed": 385,
+   "permutation": {
+    "strata": 16,
+    "by": "job type x market",
+    "jobs": 53328,
+    "failed": 325,
+    "nodes": 329,
+    "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+    "observed": 4500.25841322183,
+    "null_mean": 321.9008169808257,
+    "null_p95": 421.6467276930288,
+    "reps": 999,
+    "p_value": 0.001
+   },
+   "permutation_by_day": {
+    "strata": 98,
+    "by": "job type x market x UTC day",
+    "jobs": 22272,
+    "failed": 324,
+    "nodes": 314,
+    "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+    "observed": 7102.946327018641,
+    "null_mean": 2358.51906916965,
+    "null_p95": 2621.1673867182776,
+    "reps": 999,
+    "p_value": 0.001
+   },
+   "mixed_logit": {
+    "levels": {
+     "node": 335,
+     "workload": 2,
+     "market": 22
+    },
+    "sd_logit": {
+     "node": 1.9016798750059891,
+     "workload": 0.36617117546946204,
+     "market": 0.16836740074654422
+    },
+    "latent_variance_share": {
+     "node": 0.5116067797088919,
+     "workload": 0.01896835977898704,
+     "market": 0.004010305747448914,
+     "residual(pi^2/3)": 0.46541455476467214
+    }
+   }
   }
  },
  "non_fah": {
@@ -280,20 +497,21 @@
     "market": 31
    },
    "sd_logit": {
-    "node": 1.028476874559168,
-    "workload": 2.26238076407274,
-    "market": 0.49980683961149885
+    "node": 1.0284769002361132,
+    "workload": 2.262380639672538,
+    "market": 0.49980677886918445
    },
    "latent_variance_share": {
-    "node": 0.10887049787283119,
-    "workload": 0.5268082240083679,
-    "market": 0.025711388873334698,
-    "residual(pi^2/3)": 0.3386098892454662
+    "node": 0.10887050970487132,
+    "workload": 0.5268081970226867,
+    "market": 0.025711384134335023,
+    "residual(pi^2/3)": 0.33860990913810696
    },
-   "node_share_of_grouped_variance": 0.16460859650385223
+   "node_share_of_grouped_variance": 0.16460861934444207
   },
   "permutation": {
    "strata": 130,
+   "by": "job type x market",
    "jobs": 6171,
    "failed": 1671,
    "nodes": 358,
@@ -303,6 +521,19 @@
    "null_p95": 1140.0160519411938,
    "reps": 999,
    "p_value": 0.001
+  },
+  "permutation_by_day": {
+   "strata": 231,
+   "by": "job type x market x UTC day",
+   "jobs": 3842,
+   "failed": 1573,
+   "nodes": 328,
+   "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+   "observed": 1341.9849800940397,
+   "null_mean": 1263.8947324407832,
+   "null_p95": 1328.3752813912092,
+   "reps": 999,
+   "p_value": 0.03
   },
   "concentration": {
    "strata": 130,
@@ -322,7 +553,35 @@
     "count": 3,
     "jobs": 99,
     "failed": 74,
-    "expected": 15.155245050310587
+    "expected": 15.155245050310587,
+    "bonferroni_alpha": 2.793296089385475e-05,
+    "count_bonferroni": 2,
+    "nodes": [
+     {
+      "node": "ChipN63q3baupE7hGQgUzrHQP3YvHEf4YEw2KkPbPZNt",
+      "jobs": 43,
+      "failed": 42,
+      "expected": 7.752313101889272,
+      "p": 1.1102230246251565e-16,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "Es4ycKGW692Vxan8CT7NpoAXtWT176rqL9CsszR9Mbjo",
+      "jobs": 26,
+      "failed": 15,
+      "expected": 1.8587124109027502,
+      "p": 1.4711525331279063e-09,
+      "survives_bonferroni": true
+     },
+     {
+      "node": "67qvHLKGmM62RLevcGRde1aWhEPU3njDiemvX6RZEX6i",
+      "jobs": 30,
+      "failed": 17,
+      "expected": 5.544219537518565,
+      "p": 6.953507889484456e-05,
+      "survives_bonferroni": false
+     }
+    ]
    },
    "lorenz_failures": [
     {
@@ -366,6 +625,419 @@
      "failure_share": 1.0
     }
    ]
+  },
+  "without_top_failure_node": {
+   "rule": "drop the node with the largest excess failures (failed - expected) among this stratum's significant nodes",
+   "dropped_node": "ChipN63q3baupE7hGQgUzrHQP3YvHEf4YEw2KkPbPZNt",
+   "dropped_jobs": 44,
+   "dropped_failed": 43,
+   "n": 9909,
+   "failed": 1823,
+   "permutation": {
+    "strata": 118,
+    "by": "job type x market",
+    "jobs": 6020,
+    "failed": 1629,
+    "nodes": 357,
+    "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+    "observed": 1446.8340868194146,
+    "null_mean": 905.2716621866533,
+    "null_p95": 1055.0913789939564,
+    "reps": 999,
+    "p_value": 0.001
+   },
+   "permutation_by_day": {
+    "strata": 207,
+    "by": "job type x market x UTC day",
+    "jobs": 3716,
+    "failed": 1532,
+    "nodes": 326,
+    "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+    "observed": 1227.2072023162618,
+    "null_mean": 1184.8400365778346,
+    "null_p95": 1246.8193683548932,
+    "reps": 999,
+    "p_value": 0.143
+   },
+   "mixed_logit": {
+    "levels": {
+     "node": 390,
+     "workload": 194,
+     "market": 31
+    },
+    "sd_logit": {
+     "node": 0.8631541721824206,
+     "workload": 2.319324585552026,
+     "market": 0.5562069028938204
+    },
+    "latent_variance_share": {
+     "node": 0.07662183096807393,
+     "workload": 0.5532212337764906,
+     "market": 0.031816216001082746,
+     "residual(pi^2/3)": 0.3383407192543527
+    }
+   }
   }
+ },
+ "non_fah_visible": {
+  "n": 3678,
+  "failed": 266,
+  "cv_logistic": {
+   "n": 3678,
+   "failed": 266,
+   "folds": 5,
+   "C": 1.0,
+   "heldout_log_loss_per_job": {
+    "null": 0.25960518738526805,
+    "market": 0.23981619610381621,
+    "market+workload": 0.18380641950685608,
+    "market+node": 0.20250961442342644,
+    "market+workload+node": 0.16762302143090566,
+    "workload+node": 0.16746610636283568
+   },
+   "heldout_pseudo_r2": {
+    "market": 0.07622725678468023,
+    "market+workload": 0.2919770927609492,
+    "market+node": 0.21993232699587284,
+    "market+workload+node": 0.3543155931543692,
+    "workload+node": 0.3549200304911204
+   },
+   "unique_node": 0.06233850039342004,
+   "unique_workload": 0.13438326615849638
+  },
+  "mixed_logit": {
+   "method": "BinomialBayesMixedGLM.fit_vb (statsmodels), random intercepts for node, workload, market",
+   "n": 3678,
+   "levels": {
+    "node": 284,
+    "workload": 75,
+    "market": 27
+   },
+   "sd_logit": {
+    "node": 1.4396346863258505,
+    "workload": 2.6303054163477886,
+    "market": 0.16205291233174746
+   },
+   "latent_variance_share": {
+    "node": 0.16840148388279735,
+    "workload": 0.5621518816307226,
+    "market": 0.002133806289285592,
+    "residual(pi^2/3)": 0.26731282819719443
+   },
+   "node_share_of_grouped_variance": 0.22984090668387014
+  },
+  "permutation": {
+   "strata": 42,
+   "by": "job type x market",
+   "jobs": 1762,
+   "failed": 223,
+   "nodes": 202,
+   "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+   "observed": 500.3857634581369,
+   "null_mean": 245.52358206826358,
+   "null_p95": 327.5246427843192,
+   "reps": 999,
+   "p_value": 0.001
+  },
+  "permutation_by_day": {
+   "strata": 62,
+   "by": "job type x market x UTC day",
+   "jobs": 894,
+   "failed": 203,
+   "nodes": 179,
+   "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+   "observed": 422.5083333333334,
+   "null_mean": 522.9633127661587,
+   "null_p95": 552.0118952303143,
+   "reps": 999,
+   "p_value": 1.0
+  },
+  "concentration": {
+   "strata": 42,
+   "nodes": 202,
+   "jobs": 1762,
+   "failed": 223,
+   "excess_failures": 71.03680767306315,
+   "excess_share_of_failures": 0.31855070705409483,
+   "top_excess_share": {
+    "1": 0.05012042421258533,
+    "5": 0.1453529255009793,
+    "10": 0.19516836737279528,
+    "20": 0.2423621684930661
+   },
+   "significant_nodes": {
+    "rule": "jobs >= 20, failed >= 3, one-sided Poisson P(F >= f | E) < 0.01",
+    "count": 1,
+    "jobs": 22,
+    "failed": 12,
+    "expected": 2.9137191061121803,
+    "bonferroni_alpha": 4.950495049504951e-05,
+    "count_bonferroni": 0,
+    "nodes": [
+     {
+      "node": "67qvHLKGmM62RLevcGRde1aWhEPU3njDiemvX6RZEX6i",
+      "jobs": 22,
+      "failed": 12,
+      "expected": 2.9137191061121803,
+      "p": 5.438167603877275e-05,
+      "survives_bonferroni": false
+     }
+    ]
+   },
+   "lorenz_failures": [
+    {
+     "nodes": 1,
+     "node_share": 0.0049504950495049506,
+     "failure_share": 0.07174887892376682
+    },
+    {
+     "nodes": 2,
+     "node_share": 0.009900990099009901,
+     "failure_share": 0.13004484304932734
+    },
+    {
+     "nodes": 5,
+     "node_share": 0.024752475247524754,
+     "failure_share": 0.27802690582959644
+    },
+    {
+     "nodes": 10,
+     "node_share": 0.04950495049504951,
+     "failure_share": 0.4170403587443946
+    },
+    {
+     "nodes": 20,
+     "node_share": 0.09900990099009901,
+     "failure_share": 0.600896860986547
+    },
+    {
+     "nodes": 50,
+     "node_share": 0.24752475247524752,
+     "failure_share": 0.8789237668161435
+    },
+    {
+     "nodes": 100,
+     "node_share": 0.49504950495049505,
+     "failure_share": 1.0
+    },
+    {
+     "nodes": 202,
+     "node_share": 1.0,
+     "failure_share": 1.0
+    }
+   ]
+  },
+  "without_top_failure_node": {
+   "rule": "drop the node with the largest excess failures (failed - expected) among this stratum's significant nodes",
+   "dropped_node": "67qvHLKGmM62RLevcGRde1aWhEPU3njDiemvX6RZEX6i",
+   "dropped_jobs": 26,
+   "dropped_failed": 12,
+   "n": 3652,
+   "failed": 254,
+   "permutation": {
+    "strata": 42,
+    "by": "job type x market",
+    "jobs": 1740,
+    "failed": 211,
+    "nodes": 201,
+    "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+    "observed": 466.31229407038177,
+    "null_mean": 244.99063941164397,
+    "null_p95": 326.46073542951035,
+    "reps": 999,
+    "p_value": 0.003
+   },
+   "permutation_by_day": {
+    "strata": 61,
+    "by": "job type x market x UTC day",
+    "jobs": 859,
+    "failed": 191,
+    "nodes": 176,
+    "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+    "observed": 411.17500000000007,
+    "null_mean": 516.9959658467992,
+    "null_p95": 546.9811966036415,
+    "reps": 999,
+    "p_value": 1.0
+   },
+   "mixed_logit": {
+    "levels": {
+     "node": 283,
+     "workload": 75,
+     "market": 27
+    },
+    "sd_logit": {
+     "node": 1.3135683506618734,
+     "workload": 2.661441003307622,
+     "market": 0.19144250593228923
+    },
+    "latent_variance_share": {
+     "node": 0.14218594922996572,
+     "workload": 0.5836937147768122,
+     "market": 0.003020146921723997,
+     "residual(pi^2/3)": 0.2711001890714981
+    }
+   }
+  }
+ },
+ "non_fah_private": {
+  "n": 6275,
+  "failed": 1600,
+  "cv_logistic": {
+   "n": 6275,
+   "failed": 1600,
+   "folds": 5,
+   "C": 1.0,
+   "heldout_log_loss_per_job": {
+    "null": 0.5677404742440281,
+    "market": 0.4375540184759054,
+    "market+workload": 0.36391454965404196,
+    "market+node": 0.40812711311119443,
+    "market+workload+node": 0.3395619834233223,
+    "workload+node": 0.3411185670896924
+   },
+   "heldout_pseudo_r2": {
+    "market": 0.2293062793197399,
+    "market+workload": 0.3590124957382852,
+    "market+node": 0.2811378937627549,
+    "market+workload+node": 0.4019063307482802,
+    "workload+node": 0.3991646138248166
+   },
+   "unique_node": 0.042893835009994996,
+   "unique_workload": 0.12076843698552531
+  },
+  "mixed_logit": {
+   "method": "BinomialBayesMixedGLM.fit_vb (statsmodels), random intercepts for node, workload, market",
+   "n": 6275,
+   "levels": {
+    "node": 369,
+    "workload": 119,
+    "market": 28
+   },
+   "sd_logit": {
+    "node": 1.0322493448576815,
+    "workload": 2.137011177692901,
+    "market": 0.5643652085622113
+   },
+   "latent_variance_share": {
+    "node": 0.11530891101206009,
+    "workload": 0.4942051039833491,
+    "market": 0.03446784289094279,
+    "residual(pi^2/3)": 0.3560181421136479
+   },
+   "node_share_of_grouped_variance": 0.17905614824386784
+  },
+  "permutation": {
+   "strata": 88,
+   "by": "job type x market",
+   "jobs": 4409,
+   "failed": 1448,
+   "nodes": 336,
+   "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+   "observed": 1110.928939248658,
+   "null_mean": 742.4229459686998,
+   "null_p95": 872.5454777204318,
+   "reps": 999,
+   "p_value": 0.009
+  },
+  "permutation_by_day": {
+   "strata": 169,
+   "by": "job type x market x UTC day",
+   "jobs": 2948,
+   "failed": 1370,
+   "nodes": 286,
+   "statistic": "sum over (stratum, node) of (F - E)^2 / E, E = node jobs x stratum failure rate",
+   "observed": 919.4766467607064,
+   "null_mean": 743.5700620036271,
+   "null_p95": 805.1684742355806,
+   "reps": 999,
+   "p_value": 0.001
+  },
+  "concentration": {
+   "strata": 88,
+   "nodes": 336,
+   "jobs": 4409,
+   "failed": 1448,
+   "excess_failures": 198.49055584868879,
+   "excess_share_of_failures": 0.13707911315517182,
+   "top_excess_share": {
+    "1": 0.019868721768185736,
+    "5": 0.04407249960672715,
+    "10": 0.061848747125407076,
+    "20": 0.08253151942317749
+   },
+   "significant_nodes": {
+    "rule": "jobs >= 20, failed >= 3, one-sided Poisson P(F >= f | E) < 0.01",
+    "count": 1,
+    "jobs": 36,
+    "failed": 35,
+    "expected": 6.230090879667051,
+    "bonferroni_alpha": 2.9761904761904762e-05,
+    "count_bonferroni": 1,
+    "nodes": [
+     {
+      "node": "ChipN63q3baupE7hGQgUzrHQP3YvHEf4YEw2KkPbPZNt",
+      "jobs": 36,
+      "failed": 35,
+      "expected": 6.230090879667051,
+      "p": 1.887379141862766e-15,
+      "survives_bonferroni": true
+     }
+    ]
+   },
+   "lorenz_failures": [
+    {
+     "nodes": 1,
+     "node_share": 0.002976190476190476,
+     "failure_share": 0.0393646408839779
+    },
+    {
+     "nodes": 2,
+     "node_share": 0.005952380952380952,
+     "failure_share": 0.07803867403314917
+    },
+    {
+     "nodes": 5,
+     "node_share": 0.01488095238095238,
+     "failure_share": 0.17955801104972377
+    },
+    {
+     "nodes": 10,
+     "node_share": 0.02976190476190476,
+     "failure_share": 0.3287292817679558
+    },
+    {
+     "nodes": 20,
+     "node_share": 0.05952380952380952,
+     "failure_share": 0.5835635359116023
+    },
+    {
+     "nodes": 50,
+     "node_share": 0.1488095238095238,
+     "failure_share": 0.8308011049723757
+    },
+    {
+     "nodes": 100,
+     "node_share": 0.2976190476190476,
+     "failure_share": 0.9247237569060773
+    },
+    {
+     "nodes": 336,
+     "node_share": 1.0,
+     "failure_share": 1.0
+    }
+   ]
+  }
+ },
+ "significant_set_overlap": {
+  "all": 8,
+  "fah": 8,
+  "both": 7,
+  "only_all": [
+   "Es4ycKGW692Vxan8CT7NpoAXtWT176rqL9CsszR9Mbjo"
+  ],
+  "only_fah": [
+   "7xKkmkMEbuzvy7WLfxvFHHE1mvNZp97hpt3h1HizhZMR"
+  ]
  }
 }
