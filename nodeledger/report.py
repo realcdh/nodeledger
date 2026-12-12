@@ -238,6 +238,24 @@ repository from the public dashboard API, without a login or a wallet.</p>""")
             rows.append([STRATA[k], cell("after_failure"), cell("after_failure_same_node"), cell("after_failure_other_node"),
                          cell("after_success")])
         parts.append(table(["stratum", "after a failure", "… on the same node", "… on another node", "after a success"], rows))
+    sr = J("stop_rule.json")
+    if sr:
+        rows = []
+        for k in ("non_fah", "non_fah_visible", "non_fah_private", "fah"):
+            x = sr.get(k)
+            if not x:
+                continue
+            fb, rf, s = x["failed_billed"], x["repeat_failures"], x["stop_rule"]
+            fa, top = s["failed_avoided"], s.get("top1_job_type") or {}
+            rows.append([STRATA[k], f"{x['failed']:,} ({fb['billed_hours']:,.0f} h, ${fb['usd']:,.0f})",
+                         f"{rf['jobs']:,} = {pct(rf['share_of_failures'])} ({rf['billed_hours']:,.0f} h, ${rf['usd']:,.0f})",
+                         f"{fa['jobs']:,} ({fa['billed_hours']:,.0f} h, ${fa['usd']:,.0f} = {pct(s['share_of_failed_usd_avoided'])})",
+                         f"{s['successes_forgone']['jobs']:,}", pct(top.get("share_of_usd")) if k != "fah" else "–"])
+        parts.append("<h3>What repeat failures cost</h3><p>Repeat failure = a failed job whose previous job of the same type "
+                     "also failed. Billed = min(run time, timeout) × listed $/h. Stop rule = hold a job type once a failure is "
+                     "visible, resume after a visible success (past data only).</p>")
+        parts.append(table(["stratum", "failures (billed)", "repeat failures (billed)", "stop rule: failures avoided",
+                            "successes held back", "largest job type's share of avoided $"], rows))
     if at:
         parts.append("<h2>2 · Node or job?</h2>")
         parts.append("<p>A job type is the pair (project, container image) inside a market; jobs whose definition is private count as "

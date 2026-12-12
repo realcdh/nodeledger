@@ -13,7 +13,7 @@ sys.path.insert(0, HERE)
 import numpy as np  # noqa: E402
 
 import synth  # noqa: E402
-from nodeledger import attribution, backtest, collect, db, fah, quote, report, retries, stats  # noqa: E402
+from nodeledger import attribution, backtest, collect, db, fah, quote, report, retries, stats, stoprule  # noqa: E402
 from nodeledger.score import Ledger  # noqa: E402
 
 
@@ -197,6 +197,30 @@ class TestRetries(unittest.TestCase):
         js = [{"id": 0, "ts": 0, "te": 100, "node": "A", "y": 1, "workload": "W"},
               {"id": 1, "ts": 50, "te": 200, "node": "B", "y": 0, "workload": "W"}]
         self.assertEqual(retries.conditional_rates(js)["no_previous"]["n"], 2)
+
+
+class TestStopRule(unittest.TestCase):
+    def test_repeat_failures_and_stop_rule(self):
+        # one job type, 1 h jobs back to back: S F F F S S; market price $2/h (1.0 reward + 100 % fee)
+        mk = {"M": {"usd_reward_per_hour": 1.0, "network_fee_percentage": 100.0}}
+        js = [{"id": i, "ts": 3600 * i, "te": 3600 * (i + 1), "timeout": 7200, "market": "M", "y": y, "workload": "W",
+               "fah": 0, "private": 0} for i, y in enumerate([0, 1, 1, 1, 0, 0])]
+        js.append({"id": 9, "ts": 0, "te": 36000, "timeout": 3600, "market": "M", "y": 1, "workload": "V", "fah": 0,
+                   "private": 1})  # run 10 h, billed at the 1 h timeout; first of its type, so not a repeat
+        r = stoprule.run(js, mk)
+        b = r["non_fah"]
+        self.assertTrue(r["priced"])
+        self.assertEqual(b["failed"], 4)
+        self.assertAlmostEqual(b["failed_billed"]["billed_hours"], 4.0)
+        self.assertEqual(b["repeat_failures"]["jobs"], 2)          # jobs 2 and 3
+        self.assertAlmostEqual(b["repeat_failures"]["usd"], 4.0)
+        self.assertAlmostEqual(b["repeat_failures"]["share_of_failures"], 0.5)
+        # stop rule: jobs 2, 3 (after a visible failure) and 4 (after job 3 failed) are held back
+        s = b["stop_rule"]
+        self.assertEqual(s["jobs_avoided"], 3)
+        self.assertEqual((s["failed_avoided"]["jobs"], s["successes_forgone"]["jobs"]), (2, 1))
+        self.assertEqual(s["top1_job_type"]["job_type"], "W")
+        self.assertEqual(r["non_fah_private"]["repeat_failures"]["jobs"], 0)
 
 
 class TestSensitivity(unittest.TestCase):

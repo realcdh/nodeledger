@@ -124,6 +124,22 @@ Outside Folding@home a failure is a property of the job far more than of the att
 same job type fails again 60.7 % of the time, and still 52.5 % on a different node. Folding@home failures
 do not repeat (1.6 % vs 1.3 %).
 
+What repeat failures cost (`results/stop_rule.json`, `python3 -m nodeledger stoprule`). A repeat failure is a
+failed job whose previous decided job of the same type (by start time) also failed. Billed = min(run time,
+timeout) × the market's listed $/h, the on-chain rule in §4. The stop rule is "hold a job type after a
+failure is visible, resume after any success of that type is visible" — it uses only jobs that had ended.
+
+| stratum | failures (billed) | repeat failures (billed) | stop rule: failures avoided (billed) | successes held back | largest job type's share of avoided $ |
+|---|---|---|---|---|---|
+| builders (not F@h) | 1,866 (4,772 h, $2,685) | 1,216 = 65.2 % (3,505 h, $2,066) | 1,308 (3,101 h, $1,964 = 73.1 %) | 848 | 45.3 % |
+| … public image | 266 (2,466 h, $887) | 139 = 52.3 % (2,080 h, $759) | 124 (1,386 h, $487 = 54.9 %) | 172 | 92.7 % |
+| … private definition | 1,600 (2,306 h, $1,798) | 1,077 = 67.3 % (1,425 h, $1,307) | 1,184 (1,715 h, $1,477 = 82.2 %) | 676 | 60.3 % |
+| Folding@home | 749 (18 h, $4.29) | 7 = 0.9 % (0.2 h, $0.03) | 2 ($0.00) | 120 | — |
+
+Over 30 days, about three quarters of what builders paid for failed attempts went to repeats of a job that
+had just failed. The blunt rule would also hold back 848 later successes, so the payoff comes from fixing the
+job after the first failure, not from waiting.
+
 ### 3. Node or job? (`results/attribution.json`)
 
 | stratum | latent variance share, mixed logistic: node / job type / market / residual | held-out pseudo-R², unique to node / unique to job type | permutation in job type × market (999) | … × UTC day |

@@ -1,0 +1,205 @@
+{
+ "definition": {
+  "repeat_failure": "failed job whose previous decided job of the same job type (by timeStart) also failed",
+  "stop_rule": "skip a job when the latest same-type job that ENDED before it started had failed; resume after any success of that type is visible (past data only; the signal is the observed ledger)",
+  "billed": "min(timeEnd - timeStart, timeout) hours x market listed $/h (usd_reward_per_hour x (1 + network_fee_percentage/100)); one job = one node of the market",
+  "successes_forgone": "successful jobs the rule would also have held back; their cost is not a saving"
+ },
+ "priced": true,
+ "non_fah": {
+  "jobs": 9953,
+  "failed": 1866,
+  "failed_billed": {
+   "jobs": 1866,
+   "billed_hours": 4771.749444444445,
+   "usd": 2685.098193616667,
+   "unpriced_hours": 0
+  },
+  "repeat_failures": {
+   "jobs": 1216,
+   "billed_hours": 3504.505277777778,
+   "usd": 2066.0705499194446,
+   "unpriced_hours": 0,
+   "share_of_failures": 0.6516613076098606,
+   "share_of_failed_usd": 0.7694580983411154,
+   "top1_job_type": {
+    "job_type": "5Wp6xMWfQ83z4qP2az94XnKKG1xQXueresDPXvDhB7c|private",
+    "jobs": 571,
+    "share_of_jobs": 0.46957236842105265,
+    "usd": 856.5328428249995,
+    "share_of_usd": 0.4145709558942195
+   }
+  },
+  "stop_rule": {
+   "jobs_avoided": 2156,
+   "failed_avoided": {
+    "jobs": 1308,
+    "billed_hours": 3100.6472222222224,
+    "usd": 1964.080111613889,
+    "unpriced_hours": 0
+   },
+   "successes_forgone": {
+    "jobs": 848,
+    "billed_hours": 18170.53638888889,
+    "usd": 20292.07486508889,
+    "unpriced_hours": 0
+   },
+   "share_of_failures_avoided": 0.7009646302250804,
+   "share_of_failed_usd_avoided": 0.7314742217931294,
+   "top1_job_type": {
+    "job_type": "5Wp6xMWfQ83z4qP2az94XnKKG1xQXueresDPXvDhB7c|private",
+    "jobs": 640,
+    "share_of_jobs": 0.4892966360856269,
+    "usd": 890.3166762416662,
+    "share_of_usd": 0.4532995731574774
+   }
+  }
+ },
+ "non_fah_visible": {
+  "jobs": 3678,
+  "failed": 266,
+  "failed_billed": {
+   "jobs": 266,
+   "billed_hours": 2465.7458333333334,
+   "usd": 887.4004403000001,
+   "unpriced_hours": 0
+  },
+  "repeat_failures": {
+   "jobs": 139,
+   "billed_hours": 2079.9236111111113,
+   "usd": 759.1022247416668,
+   "unpriced_hours": 0,
+   "share_of_failures": 0.5225563909774437,
+   "share_of_failed_usd": 0.8554224116510917,
+   "top1_job_type": {
+    "job_type": "5Wp6xMWfQ83z4qP2az94XnKKG1xQXueresDPXvDhB7c|matthammond962/sogni-runtime-configurater:0.1.1",
+    "jobs": 48,
+    "share_of_jobs": 0.34532374100719426,
+    "usd": 722.7675583333333,
+    "share_of_usd": 0.9521346859170403
+   }
+  },
+  "stop_rule": {
+   "jobs_avoided": 296,
+   "failed_avoided": {
+    "jobs": 124,
+    "billed_hours": 1385.7688888888888,
+    "usd": 486.9271470861112,
+    "unpriced_hours": 0
+   },
+   "successes_forgone": {
+    "jobs": 172,
+    "billed_hours": 5929.0488888888885,
+    "usd": 2266.7717999972224,
+    "unpriced_hours": 0
+   },
+   "share_of_failures_avoided": 0.46616541353383456,
+   "share_of_failed_usd_avoided": 0.5487118610415581,
+   "top1_job_type": {
+    "job_type": "5Wp6xMWfQ83z4qP2az94XnKKG1xQXueresDPXvDhB7c|matthammond962/sogni-runtime-configurater:0.1.1",
+    "jobs": 35,
+    "share_of_jobs": 0.28225806451612906,
+    "usd": 451.5893372222222,
+    "share_of_usd": 0.9274269054922101
+   }
+  }
+ },
+ "non_fah_private": {
+  "jobs": 6275,
+  "failed": 1600,
+  "failed_billed": {
+   "jobs": 1600,
+   "billed_hours": 2306.0036111111112,
+   "usd": 1797.6977533166666,
+   "unpriced_hours": 0
+  },
+  "repeat_failures": {
+   "jobs": 1077,
+   "billed_hours": 1424.5816666666667,
+   "usd": 1306.9683251777778,
+   "unpriced_hours": 0,
+   "share_of_failures": 0.673125,
+   "share_of_failed_usd": 0.7270233957663259,
+   "top1_job_type": {
+    "job_type": "5Wp6xMWfQ83z4qP2az94XnKKG1xQXueresDPXvDhB7c|private",
+    "jobs": 571,
+    "share_of_jobs": 0.5301764159702879,
+    "usd": 856.5328428249995,
+    "share_of_usd": 0.6553585318974672
+   }
+  },
+  "stop_rule": {
+   "jobs_avoided": 1860,
+   "failed_avoided": {
+    "jobs": 1184,
+    "billed_hours": 1714.8783333333333,
+    "usd": 1477.1529645277778,
+    "unpriced_hours": 0
+   },
+   "successes_forgone": {
+    "jobs": 676,
+    "billed_hours": 12241.4875,
+    "usd": 18025.303065091666,
+    "unpriced_hours": 0
+   },
+   "share_of_failures_avoided": 0.74,
+   "share_of_failed_usd_avoided": 0.8216915005887397,
+   "top1_job_type": {
+    "job_type": "5Wp6xMWfQ83z4qP2az94XnKKG1xQXueresDPXvDhB7c|private",
+    "jobs": 640,
+    "share_of_jobs": 0.5405405405405406,
+    "usd": 890.3166762416662,
+    "share_of_usd": 0.6027247669142285
+   }
+  }
+ },
+ "fah": {
+  "jobs": 55431,
+  "failed": 749,
+  "failed_billed": {
+   "jobs": 749,
+   "billed_hours": 17.984722222222224,
+   "usd": 4.286699938888889,
+   "unpriced_hours": 0
+  },
+  "repeat_failures": {
+   "jobs": 7,
+   "billed_hours": 0.1713888888888889,
+   "usd": 0.03262248611111111,
+   "unpriced_hours": 0,
+   "share_of_failures": 0.009345794392523364,
+   "share_of_failed_usd": 0.007610163196905928,
+   "top1_job_type": {
+    "job_type": "JBksZBRkyjPYnqmnxheMr4t1WP88gAwGX6SUz3HuPkfT|lscr.io/linuxserver/foldingathome:8.4.9",
+    "jobs": 7,
+    "share_of_jobs": 1.0,
+    "usd": 0.03262248611111112,
+    "share_of_usd": 1.0
+   }
+  },
+  "stop_rule": {
+   "jobs_avoided": 122,
+   "failed_avoided": {
+    "jobs": 2,
+    "billed_hours": 0.015000000000000001,
+    "usd": 0.0026128055555555557,
+    "unpriced_hours": 0
+   },
+   "successes_forgone": {
+    "jobs": 120,
+    "billed_hours": 100.7275,
+    "usd": 17.873288002777777,
+    "unpriced_hours": 0
+   },
+   "share_of_failures_avoided": 0.0026702269692923898,
+   "share_of_failed_usd_avoided": 0.0006095144499973548,
+   "top1_job_type": {
+    "job_type": "JBksZBRkyjPYnqmnxheMr4t1WP88gAwGX6SUz3HuPkfT|lscr.io/linuxserver/foldingathome:8.4.9",
+    "jobs": 2,
+    "share_of_jobs": 1.0,
+    "usd": 0.0026128055555555557,
+    "share_of_usd": 1.0
+   }
+  }
+ }
+}

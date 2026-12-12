@@ -4,6 +4,7 @@ usage:
   python3 -m nodeledger collect  [--days 30] [--end 2026-12-12T19:00] [--workers 4]
   python3 -m nodeledger build    [--force]
   python3 -m nodeledger analyze  [--reps 1000]          # summary, backtest, attribution, quotes -> results/
+  python3 -m nodeledger stoprule                        # repeat-failure cost and stop rule -> results/stop_rule.json
   python3 -m nodeledger quote    --market nvidia-4090 [--hours 1] [--budget 70] [--class non_fah|fah|all]
   python3 -m nodeledger fah      [--limit 700]          # optional F@h throughput table
   python3 -m nodeledger report                          # results/*.json -> docs/index.html
@@ -182,6 +183,22 @@ def cmd_fah(a):
     print(f"fah: {out['fetched']}/{out['requested']} docs, {len(out['rows'])} rows, {out['seconds']}s")
 
 
+def cmd_stoprule(a):
+    from .db import load
+    from . import stoprule
+    rows, markets = load(DB)
+    t0, t1, _ = window(rows)
+    res = stoprule.run([j for j in rows if t0 <= j["ts"] < t1], markets)
+    _write("stop_rule.json", res)
+    for k in stoprule.STRATA:
+        r = res[k]
+        rf, sr = r["repeat_failures"], r["stop_rule"]
+        print(f"{k:16s} failures {r['failed']:5d}  repeat {rf['jobs']:5d} ({rf['share_of_failures']:.1%}) "
+              f"{rf['billed_hours']:8.1f} h ${rf['usd']:8.2f}  | stop rule avoids {sr['failed_avoided']['jobs']} failed "
+              f"{sr['failed_avoided']['billed_hours']:.1f} h ${sr['failed_avoided']['usd']:.2f}, "
+              f"holds back {sr['successes_forgone']['jobs']} successes")
+
+
 def cmd_report(a):
     from .report import render
     out = os.path.join(ROOT, "docs", "index.html")
@@ -219,6 +236,8 @@ def main(argv=None):
     h.add_argument("--per-node", type=int, default=3)
     h.add_argument("--limit", type=int, default=700)
     h.set_defaults(f=cmd_fah)
+    s = sp.add_parser("stoprule", help="cost of repeat failures and a past-data-only stop rule")
+    s.set_defaults(f=cmd_stoprule)
     r = sp.add_parser("report")
     r.set_defaults(f=cmd_report)
     a = p.parse_args(argv)
