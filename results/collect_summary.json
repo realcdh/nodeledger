@@ -1,0 +1,261 @@
+{
+ "window_utc": [
+  "2026-11-12T19:00:00Z",
+  "2026-12-12T19:00:00Z"
+ ],
+ "days": 30.0,
+ "api": {
+  "jobs": "https://dashboard.k8s.prd.nos.ci/api/jobs?limit=50&state=COMPLETED&cursor=<base64url('<timeStart>:<id>')>",
+  "markets": "https://dashboard.k8s.prd.nos.ci/api/markets",
+  "paging": "offset is capped at 10,000 (HTTP 422 'use cursor'); nextCursor = base64url('<timeStart>:<id>') without padding; a synthesised cursor '<chunk_end>:2147483647' starts each day-long chunk",
+  "example_urls": [
+   "https://dashboard.k8s.prd.nos.ci/api/jobs?limit=50&state=COMPLETED&cursor=MTc5NTIwMTIwMDoyMTQ3NDgzNjQ3",
+   "https://dashboard.k8s.prd.nos.ci/api/jobs?limit=50&state=COMPLETED&cursor=MTc5NTE5NzYwNTo0ODQ5NTg4MQ",
+   "https://dashboard.k8s.prd.nos.ci/api/jobs?limit=50&state=COMPLETED&cursor=MTc5NTE5NDAwNTo0ODQ5NTgyNA"
+  ],
+  "total_completed_reported_by_api": 4338154
+ },
+ "chunks": {
+  "done": 30,
+  "total": 30,
+  "pages": 1345
+ },
+ "jobs_in_window_all_statuses": 66588,
+ "status_counts": {
+  "failed": 2615,
+  "init": 330,
+  "init error": 29,
+  "null": 424,
+  "running": 340,
+  "stopped": 33,
+  "success": 62769,
+  "validation-error": 4,
+  "waiting-for-job-definition": 2,
+  "waiting-for-result": 42
+ },
+ "jobs_decided": 65384,
+ "failed": 2615,
+ "failure_rate": 0.0399944940658265,
+ "fah_jobs": 55431,
+ "fah_failed": 749,
+ "non_fah_jobs": 9953,
+ "non_fah_failed": 1866,
+ "private_definition_jobs": 6275,
+ "markets_in_api": 48,
+ "markets_seen": 33,
+ "nodes": 424,
+ "projects": 153,
+ "payers": 36,
+ "workloads": 196,
+ "images": 66,
+ "top_projects_share": [
+  0.7839,
+  0.0639,
+  0.0331,
+  0.0219,
+  0.0149
+ ],
+ "top_payer_share": 0.6103,
+ "nodes_with_failures": 276,
+ "top_images": [
+  {
+   "image": "lscr.io/linuxserver/foldingathome:8.4.9",
+   "jobs": 55431
+  },
+  {
+   "image": null,
+   "jobs": 6275
+  },
+  {
+   "image": "docker.io/hcdigitalworks/prl-miner-nosana:gamma",
+   "jobs": 971
+  },
+  {
+   "image": "docker.io/qwerqwedasfsa/prl-miner-nosana@sha256:e72d408db3fe49e66f8c6361c0ffa0ce459726f9ad322066a084c449542dd9d3",
+   "jobs": 766
+  },
+  {
+   "image": "matthammond962/sogni-runtime-configurater:0.1.1",
+   "jobs": 590
+  },
+  {
+   "image": "docker.io/nvidia/cuda:12.4.1-runtime-ubuntu22.04",
+   "jobs": 235
+  },
+  {
+   "image": "ben1t0/vram-cublas:0.0.12",
+   "jobs": 145
+  },
+  {
+   "image": "ghcr.io/bogdan-cvs/pearl-salad:latest",
+   "jobs": 142
+  }
+ ],
+ "markets": [
+  {
+   "market": "NVIDIA 4090",
+   "jobs": 15642,
+   "failed": 122
+  },
+  {
+   "market": "NVIDIA 3090",
+   "jobs": 7886,
+   "failed": 507
+  },
+  {
+   "market": "NVIDIA 5090",
+   "jobs": 7185,
+   "failed": 269
+  },
+  {
+   "market": "NVIDIA 5070",
+   "jobs": 7120,
+   "failed": 57
+  },
+  {
+   "market": "NVIDIA 3080",
+   "jobs": 5673,
+   "failed": 177
+  },
+  {
+   "market": "NVIDIA 5080",
+   "jobs": 5442,
+   "failed": 60
+  },
+  {
+   "market": "NVIDIA 3060",
+   "jobs": 2525,
+   "failed": 114
+  },
+  {
+   "market": "NVIDIA 4090 Community",
+   "jobs": 2002,
+   "failed": 4
+  },
+  {
+   "market": "NVIDIA 3070",
+   "jobs": 1953,
+   "failed": 28
+  },
+  {
+   "market": "NVIDIA 3090 Community",
+   "jobs": 1774,
+   "failed": 3
+  },
+  {
+   "market": "NVIDIA Pro 6000 SE (CC)",
+   "jobs": 1351,
+   "failed": 827
+  },
+  {
+   "market": "NVIDIA 4070",
+   "jobs": 1082,
+   "failed": 52
+  },
+  {
+   "market": "NVIDIA 4080",
+   "jobs": 897,
+   "failed": 8
+  },
+  {
+   "market": "NVIDIA 6000 Ada",
+   "jobs": 728,
+   "failed": 4
+  },
+  {
+   "market": "NVIDIA 4000/A4000",
+   "jobs": 725,
+   "failed": 54
+  },
+  {
+   "market": "NVIDIA A6000",
+   "jobs": 677,
+   "failed": 16
+  },
+  {
+   "market": "ember-drift NVIDIA 4090",
+   "jobs": 621,
+   "failed": 104
+  },
+  {
+   "market": "NVIDIA 5000/A5000",
+   "jobs": 617,
+   "failed": 8
+  },
+  {
+   "market": "NVIDIA 4060",
+   "jobs": 400,
+   "failed": 16
+  },
+  {
+   "market": "NVIDIA 3070 Community",
+   "jobs": 348,
+   "failed": 3
+  },
+  {
+   "market": "NVIDIA Pro 6000 SE",
+   "jobs": 318,
+   "failed": 156
+  },
+  {
+   "market": "NVIDIA 3080 Community",
+   "jobs": 99,
+   "failed": 1
+  },
+  {
+   "market": "NVIDIA 5080 Community",
+   "jobs": 82,
+   "failed": 1
+  },
+  {
+   "market": "NVIDIA 4080 Community",
+   "jobs": 74,
+   "failed": 1
+  },
+  {
+   "market": "NVIDIA 4090 SEV TEE",
+   "jobs": 62,
+   "failed": 0
+  },
+  {
+   "market": "NVIDIA A40",
+   "jobs": 41,
+   "failed": 20
+  },
+  {
+   "market": "NVIDIA 5090 Community",
+   "jobs": 23,
+   "failed": 0
+  },
+  {
+   "market": "NVIDIA 4070 Community",
+   "jobs": 12,
+   "failed": 0
+  },
+  {
+   "market": "NVIDIA 5070 Community",
+   "jobs": 8,
+   "failed": 0
+  },
+  {
+   "market": "NVIDIA A6000 Community",
+   "jobs": 7,
+   "failed": 1
+  },
+  {
+   "market": "NVIDIA Pro 6000 Community",
+   "jobs": 6,
+   "failed": 2
+  },
+  {
+   "market": "NVIDIA Pro 6000 WE",
+   "jobs": 3,
+   "failed": 0
+  },
+  {
+   "market": "(Reserved)",
+   "jobs": 1,
+   "failed": 0
+  }
+ ]
+}

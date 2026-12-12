@@ -1,0 +1,10 @@
+# raw API pages, the SQLite ledger and parsed gateway documents are rebuilt by the commands in README
+data/
+!data/.gitkeep
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp

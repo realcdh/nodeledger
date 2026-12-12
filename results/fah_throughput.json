@@ -1,0 +1,263 @@
+{
+ "requested": 700,
+ "fetched": 700,
+ "errors": {},
+ "docs_without_step_lines": 238,
+ "jobs_with_exactly_one_gpu_wu": 287,
+ "rows": [
+  {
+   "fah_project": 15505,
+   "market": "NVIDIA 3080",
+   "units": 5,
+   "nodes": 5,
+   "steps_per_s": 789.2869811990067,
+   "steps_per_s_range": [
+    490.8598510494245,
+    870.6467661691543
+   ],
+   "usd_h": 0.09603,
+   "msteps_per_usd": 29.589015227704092
+  },
+  {
+   "fah_project": 15505,
+   "market": "NVIDIA 3070",
+   "units": 4,
+   "nodes": 3,
+   "steps_per_s": 553.4043303394726,
+   "steps_per_s_range": [
+    498.14251941911516,
+    652.10027100271
+   ],
+   "usd_h": 0.07997000000000001,
+   "msteps_per_usd": 24.912537066676265
+  },
+  {
+   "fah_project": 15505,
+   "market": "NVIDIA 3090",
+   "units": 3,
+   "nodes": 3,
+   "steps_per_s": 862.6952415546676,
+   "steps_per_s_range": [
+    827.3381294964029,
+    1002.8078620136382
+   ],
+   "usd_h": 0.19195,
+   "msteps_per_usd": 16.179749255518644
+  },
+  {
+   "fah_project": 15506,
+   "market": "NVIDIA 3060",
+   "units": 8,
+   "nodes": 7,
+   "steps_per_s": 408.8055308516495,
+   "steps_per_s_range": [
+    316.1312371838688,
+    512.4327956989247
+   ],
+   "usd_h": 0.04796,
+   "msteps_per_usd": 30.685986469264765
+  },
+  {
+   "fah_project": 15506,
+   "market": "NVIDIA 3080",
+   "units": 12,
+   "nodes": 10,
+   "steps_per_s": 818.2211282882787,
+   "steps_per_s_range": [
+    476.3719512195122,
+    880.9020436927414
+   ],
+   "usd_h": 0.09603,
+   "msteps_per_usd": 30.673706777442497
+  },
+  {
+   "fah_project": 15506,
+   "market": "NVIDIA 3090",
+   "units": 8,
+   "nodes": 7,
+   "steps_per_s": 858.4994861386882,
+   "steps_per_s_range": [
+    793.5153583617747,
+    922.509225092251
+   ],
+   "usd_h": 0.19195,
+   "msteps_per_usd": 16.101058349045466
+  },
+  {
+   "fah_project": 18258,
+   "market": "NVIDIA 3080",
+   "units": 3,
+   "nodes": 3,
+   "steps_per_s": 65.8344733242134,
+   "steps_per_s_range": [
+    57.82575173477255,
+    66.56225528582615
+   ],
+   "usd_h": 0.09603,
+   "msteps_per_usd": 2.468021492941458
+  },
+  {
+   "fah_project": 18258,
+   "market": "NVIDIA 5070",
+   "units": 4,
+   "nodes": 4,
+   "steps_per_s": 85.18620649618299,
+   "steps_per_s_range": [
+    7.358351729212656,
+    96.86888454011742
+   ],
+   "usd_h": 0.15004,
+   "msteps_per_usd": 2.0439239095325163
+  },
+  {
+   "fah_project": 18258,
+   "market": "NVIDIA 3090",
+   "units": 9,
+   "nodes": 7,
+   "steps_per_s": 65.55944055944056,
+   "steps_per_s_range": [
+    9.913482335976928,
+    70.65032345931222
+   ],
+   "usd_h": 0.19195,
+   "msteps_per_usd": 1.2295597083302214
+  },
+  {
+   "fah_project": 18258,
+   "market": "NVIDIA 3090 Community",
+   "units": 3,
+   "nodes": 3,
+   "steps_per_s": 44.556373498643936,
+   "steps_per_s_range": [
+    44.420753375977256,
+    64.1025641025641
+   ],
+   "usd_h": 0.14399,
+   "msteps_per_usd": 1.1139866976534354
+  },
+  {
+   "fah_project": 18258,
+   "market": "NVIDIA 5090",
+   "units": 4,
+   "nodes": 4,
+   "steps_per_s": 125.34388348305782,
+   "steps_per_s_range": [
+    29.069767441860463,
+    221.86147186147187
+   ],
+   "usd_h": 0.49995000000000006,
+   "msteps_per_usd": 0.9025662176997862
+  },
+  {
+   "fah_project": 18264,
+   "market": "NVIDIA 4080",
+   "units": 9,
+   "nodes": 5,
+   "steps_per_s": 112.06896551724138,
+   "steps_per_s_range": [
+    103.34137099552187,
+    115.12575274530641
+   ],
+   "usd_h": 0.16005,
+   "msteps_per_usd": 2.520763985392496
+  },
+  {
+   "fah_project": 18264,
+   "market": "NVIDIA 4070",
+   "units": 3,
+   "nodes": 2,
+   "steps_per_s": 63.474791439970986,
+   "steps_per_s_range": [
+    63.10854670032456,
+    79.08611599297012
+   ],
+   "usd_h": 0.09603,
+   "msteps_per_usd": 2.379561066165735
+  },
+  {
+   "fah_project": 18264,
+   "market": "NVIDIA 5080",
+   "units": 15,
+   "nodes": 11,
+   "steps_per_s": 125.25915687629579,
+   "steps_per_s_range": [
+    91.97939661515821,
+    152.17391304347825
+   ],
+   "usd_h": 0.19998,
+   "msteps_per_usd": 2.254890312804605
+  },
+  {
+   "fah_project": 18264,
+   "market": "NVIDIA 5070",
+   "units": 43,
+   "nodes": 26,
+   "steps_per_s": 88.2768361581921,
+   "steps_per_s_range": [
+    14.034431137724551,
+    126.21866295264624
+   ],
+   "usd_h": 0.15004,
+   "msteps_per_usd": 2.1180792466641662
+  },
+  {
+   "fah_project": 18264,
+   "market": "NVIDIA 5090",
+   "units": 41,
+   "nodes": 27,
+   "steps_per_s": 196.31273472174803,
+   "steps_per_s_range": [
+    28.58231707317073,
+    264.59542505974736
+   ],
+   "usd_h": 0.49995000000000006,
+   "msteps_per_usd": 1.4135930493015159
+  },
+  {
+   "fah_project": 18264,
+   "market": "NVIDIA 4090 Community",
+   "units": 6,
+   "nodes": 4,
+   "steps_per_s": 139.917202621202,
+   "steps_per_s_range": [
+    117.8318931657502,
+    156.25
+   ],
+   "usd_h": 0.39996,
+   "msteps_per_usd": 1.2593807616669848
+  },
+  {
+   "fah_project": 18264,
+   "market": "NVIDIA 4090",
+   "units": 69,
+   "nodes": 42,
+   "steps_per_s": 137.78849466069582,
+   "steps_per_s_range": [
+    27.77777777777778,
+    178.99761336515513
+   ],
+   "usd_h": 0.39996,
+   "msteps_per_usd": 1.2402204739936618
+  },
+  {
+   "fah_project": 18264,
+   "market": "NVIDIA 6000 Ada",
+   "units": 5,
+   "nodes": 2,
+   "steps_per_s": 73.47856154910097,
+   "steps_per_s_range": [
+    58.30642267671331,
+    95.41984732824427
+   ],
+   "usd_h": 0.70004,
+   "msteps_per_usd": 0.3778681526437968
+  }
+ ],
+ "method": "Median steps/s of single-GPU-work-unit Folding@home jobs per (F@h project, market), groups with >= 3 work units on >= 2 nodes; price = market list price incl. network fee. Different F@h projects are not comparable with each other.",
+ "window_utc": [
+  "2026-11-12T19:00:00Z",
+  "2026-12-12T19:00:00Z"
+ ],
+ "gateway": "https://nosana.mypinata.cloud/ipfs/<ipfsResult>",
+ "seconds": 92.4
+}
