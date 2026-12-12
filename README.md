@@ -87,7 +87,7 @@ failures). Everything else: 16.5 % vs 18.97 % — the avoid list does not help t
 | stratum | latent variance share, mixed logistic: node / job type / market / residual | held-out pseudo-R², unique to node / unique to job type | within-job-type permutation (999) |
 |---|---|---|---|
 | all | 14.8 % / 56.2 % / 1.5 % / 27.5 % | 0.176 / 0.131 | 146 strata, p = 0.001 |
-| Folding@home | 56.8 % / 1.8 % / 0.4 % / 41.1 % | 0.442 / −0.001 | 16 strata, p = 0.001 |
+| Folding@home | 56.7 % / 1.8 % / 0.4 % / 41.1 % | 0.442 / −0.001 | 16 strata, p = 0.001 |
 | everything else | 10.9 % / 52.7 % / 2.6 % / 33.9 % | 0.039 / 0.140 | 130 strata, p = 0.001 |
 
 Mixed logistic = statsmodels `BinomialBayesMixedGLM` (variational Bayes) with random intercepts for node,
